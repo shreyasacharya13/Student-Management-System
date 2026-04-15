@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"
+          integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+          crossorigin="anonymous">
+
+    <style>
+        body {
+            background: #f3f6f9;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+<a class="navbar-brand" href="#">Student Management System</a>
+
+<button class="navbar-toggler" type="button" data-toggle="collapsse" data-target="collapsibleNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="collapsibleNavbar">
+<ul class="navbar-nav">
+<li class="nav-item">
+<a class="nav-link" th:href="@{/students}">Student Management</a>
+</ul>
+</div>
+</nav> 
+<div class="form-container">
+    <h2 class="form-title">Update Student</h2>
+
+    <form th:action="@{/students/edit/{id}(id=${student.id})}" th:object="${student}" method="post">
+
+        <div class="form-group">
+            <label>Student First Name</label>
+            <input type="text" class="form-control" name="firstName" placeholder="Enter First Name" th:field="*{firstName}">
+        </div>
+
+        <div class="form-group">
+            <label>Student Last Name</label>
+            <input type="text" class="form-control" name="lastName" placeholder="Enter Last Name" th:field="*{lastName}">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="text" class="form-control" name="Email" placeholder="Enter Email" th:field="*{Email}">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block mt-3">
+            Submit
+        </button>
+    </form>
+</div>
+
+</body>
+</html>
